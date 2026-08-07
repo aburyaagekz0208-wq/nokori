@@ -3,62 +3,613 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nokori — 今月あと、いくら。</title>
-<meta name="description" content="今月あといくら使えるか。それだけが分かる、静かなお小遣い帳。">
-<meta property="og:title" content="nokori — 今月あと、いくら。">
+<title>nokori — 今月、のこりいくら使える？</title>
+<meta name="description" content="今月あといくら使えるか。それだけが分かる、静かなお小遣い帳。開くと大きな数字がひとつ。記録は2アクション。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="nokori — 今月、のこりいくら使える？">
 <meta property="og:description" content="今月あといくら使えるか。それだけが分かる、静かなお小遣い帳。">
 <meta property="og:image" content="icon.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0;scroll-behavior:smooth}
+body{background:#F1F0EC;color:#141413;font-family:'Inter','Noto Sans JP',-apple-system,'Helvetica Neue',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-wrap:pretty;overflow-x:hidden}
+a{color:#3A3A36;text-decoration:none}
+img{max-width:100%;display:block}
+
+.wrap{width:100%;display:flex;flex-direction:column;align-items:center;background:#F1F0EC;position:relative}
+.row{width:1240px;max-width:100%}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:40;width:100%;display:flex;justify-content:center;background:rgba(241,240,236,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(20,20,19,.055)}
+.hdr-in{min-height:76px;padding:12px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.word{display:flex;align-items:center;gap:2px;font-size:21px;font-weight:300;letter-spacing:.01em;line-height:1;color:#141413}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 30px}
+.nav a.lnk{font-size:14px;font-weight:400;letter-spacing:.04em;color:#5A5A54}
+.nav a.lnk:hover{color:#141413}
+
+/* ---------- store buttons ---------- */
+.btn-store{display:flex;flex-direction:column;justify-content:center;gap:1px;border-radius:22px;height:44px;padding:0 18px;background:#1A1A18;transition:background .18s ease}
+.btn-store:hover{background:#2E2E2B}
+.btn-store .k{font-size:9px;font-weight:400;letter-spacing:.16em;color:rgba(246,246,243,.5);line-height:1}
+.btn-store .v{font-size:14px;font-weight:500;letter-spacing:.02em;color:#F6F6F3;line-height:1.15}
+.btn-lg{height:60px;padding:0 28px;border-radius:30px;gap:2px}
+.btn-lg .k{font-size:10px}
+.btn-lg .v{font-size:18px}
+.btn-xl{height:62px;padding:0 32px;border-radius:31px}
+.btn-xl .v{font-size:19px}
+.soon{display:flex;flex-direction:column;justify-content:center;gap:2px;height:60px;padding:0 28px;border-radius:30px;background:#FBFBF9;border:1px solid rgba(20,20,19,.09)}
+.soon .k{font-size:10px;font-weight:400;letter-spacing:.16em;color:#A8A8A2;line-height:1}
+.soon .v{font-size:15px;font-weight:400;letter-spacing:.02em;color:#8A8A84;line-height:1.15}
+
+/* ---------- hero ---------- */
+.hero{padding:96px 40px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:60px 70px}
+.hero-l{flex:1 1 440px;min-width:320px;display:flex;flex-direction:column;gap:30px;animation:fadeUp 1s cubic-bezier(.22,.61,.36,1) both}
+.pill{align-self:flex-start;height:34px;padding:0 15px;border-radius:17px;background:#FBFBF9;border:1px solid rgba(20,20,19,.06);display:flex;align-items:center;gap:9px}
+.dot{width:6px;height:6px;border-radius:50%;background:#B4D8BD;animation:breathe 3.2s ease-in-out infinite}
+.pill span{font-size:13px;font-weight:400;letter-spacing:.06em;color:#6E6E68}
+h1{margin:0;font-size:72px;font-weight:300;line-height:1.32;letter-spacing:.005em;color:#141413}
+.lead{font-size:18px;font-weight:400;line-height:2.05;color:#6E6E68}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:4px}
+.fine{font-size:13px;font-weight:400;letter-spacing:.04em;color:#A8A8A2;line-height:1.9}
+.hero-r{flex:0 0 auto;position:relative;width:390px;max-width:100%;display:flex;justify-content:center}
+.glow{position:absolute;top:60px;left:50%;transform:translateX(-50%);width:660px;height:660px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+.phone{position:relative;width:390px;max-width:100%;border-radius:38px;overflow:hidden;box-shadow:0 22px 48px rgba(20,20,19,.10);border:1px solid rgba(20,20,19,.07)}
+.float{animation:floatY 9s ease-in-out infinite}
+
+/* ---------- strip ---------- */
+.strip{width:100%;margin-top:56px;display:flex;justify-content:center;background:#EBEAE5;border-top:1px solid rgba(20,20,19,.05);border-bottom:1px solid rgba(20,20,19,.05)}
+.strip-in{padding:30px 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 52px}
+.chip{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:400;letter-spacing:.04em;color:#5A5A54}
+
+/* ---------- sections ---------- */
+.sec{padding:130px 40px 0}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.24em;color:#A8A8A2}
+h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em;color:#141413}
+.body{font-size:17px;font-weight:400;line-height:2.05;color:#6E6E68}
+.sec-head{display:flex;flex-direction:column;gap:16px;max-width:620px}
+
+/* ---------- demo ---------- */
+.demo-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:46px}
+.ghost{display:flex;align-items:center;gap:10px;height:44px;padding:0 18px;border-radius:22px;border:1px solid rgba(20,20,19,.1);cursor:pointer;background:none;font:inherit;color:#5A5A54;font-size:14px;transition:background .18s ease}
+.ghost:hover{background:#FBFBF9}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:50px 70px}
+.card{flex:1 1 400px;min-width:300px;display:flex;flex-direction:column;align-items:center;gap:34px;padding:56px 30px;border-radius:34px;background:#FBFBF9;border:1px solid rgba(20,20,19,.05);box-shadow:0 18px 44px rgba(20,20,19,.045)}
+.ringbox{position:relative;width:340px;max-width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.amt{display:flex;align-items:baseline;gap:5px}
+.amt b{font-size:56px;font-weight:300;letter-spacing:-.015em;line-height:1;color:#141413}
+.amt i{font-size:19px;font-weight:400;font-style:normal;color:#141413}
+.pct{margin-top:13px;font-size:20px;font-weight:400;color:#797973}
+.hr{margin-top:26px;width:180px;height:1px;background:#E3E3DF}
+.meta{margin-top:20px;display:flex;align-items:center}
+.meta > div{display:flex;align-items:center;gap:9px}
+.meta .sep{width:1px;height:22px;background:#E3E3DF;margin:0 18px}
+.meta b{font-size:16px;font-weight:400;color:#141413}
+.meta i{font-size:12px;font-weight:400;font-style:normal;color:#797973}
+.toastbar{height:44px;display:flex;align-items:center}
+.toast{display:flex;align-items:center;gap:14px;height:44px;padding:0 8px 0 18px;border-radius:22px;background:rgba(26,26,24,.9)}
+.toast span{font-size:13px;font-weight:400;letter-spacing:.02em;color:#F4F4F1}
+.toast button{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.1);cursor:pointer;border:0;font:inherit;font-size:13px;font-weight:500;color:#F4F4F1}
+.hint{font-size:14px;font-weight:400;letter-spacing:.04em;color:#A8A8A2}
+
+.pad{flex:0 0 auto;width:390px;max-width:100%;border-radius:44px;background:#F6F6F4;border:1px solid rgba(20,20,19,.07);box-shadow:0 22px 48px rgba(20,20,19,.09);padding:12px 22px 26px;display:flex;flex-direction:column}
+.grab{width:40px;height:4px;border-radius:2px;background:#E4E4DF;margin:0 auto 6px}
+.padlbl{height:44px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;letter-spacing:.16em;color:#A8A8A2}
+.padin{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:20px 0 22px}
+.padin b{font-size:52px;font-weight:300;letter-spacing:-.015em;line-height:1;color:#C3C3BD;transition:color .15s ease}
+.padin.on b{color:#141413}
+.padin i{font-size:18px;font-weight:400;font-style:normal;color:#141413}
+.caret{width:1px;height:44px;background:#141413;opacity:.28;margin-left:2px;animation:blink 1.4s steps(1,end) infinite}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.keys button{height:58px;border-radius:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:background .12s ease;background:none;border:0;font:inherit;font-size:25px;font-weight:400;color:#1F1F1D}
+.keys button:hover{background:#F1F1EC}
+.keys button:active{background:#E9E9E3}
+.keys button.tri{font-size:19px;letter-spacing:.02em;color:#5A5A54}
+.save{margin-top:14px;height:54px;border-radius:17px;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;background:#F1F1EC;border:1px solid #EBEBE6;box-shadow:none;font:inherit;font-size:16px;font-weight:500;letter-spacing:.04em;color:#BFBFB9;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+.save.on{background:#fff;border-color:#E7E7E2;box-shadow:0 5px 14px rgba(20,20,19,.06);color:#1F1F1D}
+
+/* ---------- glance ---------- */
+.glance{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:0 80px}
+.glance-l{flex:1 1 420px;min-width:300px;display:flex;flex-direction:column}
+.step{min-height:56vh;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:30px 0}
+.step-h{display:flex;align-items:center;gap:16px}
+.num{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(20,20,19,.15);background:transparent;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;letter-spacing:.06em;color:#A8A8A2;transition:background .5s ease,border-color .5s ease,color .5s ease}
+.step-t{font-size:30px;font-weight:300;letter-spacing:.01em;color:#B4B4AE;transition:color .5s ease}
+.step-b{padding-left:60px;font-size:16px;font-weight:400;line-height:2;color:#C3C3BD;transition:color .5s ease;max-width:440px}
+.step.on .num{background:#1A1A18;border-color:#1A1A18;color:#F6F6F3}
+.step.on .step-t{color:#141413}
+.step.on .step-b{color:#6E6E68}
+.glance-r{flex:0 0 auto;width:390px;max-width:100%;position:sticky;top:150px;display:flex;justify-content:center}
+.stack{position:relative;width:390px;max-width:100%}
+.stack img{position:absolute;inset:0;width:100%;opacity:0;transition:opacity .6s ease}
+.stack img:first-child{position:relative}
+.stack img.on{opacity:1}
+
+/* ---------- lookback ---------- */
+.look{padding:150px 40px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:56px 80px}
+.mini{display:flex;flex-wrap:wrap;gap:14px;padding-top:16px}
+.mini div{flex:1 1 200px;min-width:180px;padding:24px;border-radius:20px;background:#FBFBF9;border:1px solid rgba(20,20,19,.05);display:flex;flex-direction:column;gap:10px}
+.mini h3{margin:0;font-size:15px;font-weight:500;color:#2A2A28}
+.mini p{margin:0;font-size:14px;font-weight:400;line-height:1.9;color:#8A8A84}
+
+/* ---------- privacy ---------- */
+.priv{width:100%;margin-top:150px;display:flex;justify-content:center;background:#1A1A18}
+.priv-in{padding:120px 40px;display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center}
+.priv .eyebrow{color:rgba(246,246,243,.4)}
+.priv h2{color:#F6F6F3;line-height:1.5}
+.priv .body{color:rgba(246,246,243,.55);max-width:660px}
+.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding-top:6px}
+.cards div{flex:1 1 280px;min-width:250px;max-width:340px;padding:32px 30px;border-radius:22px;background:rgba(255,255,255,.045);display:flex;flex-direction:column;gap:12px;text-align:left}
+.cards h3{margin:0;font-size:16px;font-weight:500;letter-spacing:.04em;color:#F6F6F3}
+.cards p{margin:0;font-size:14px;font-weight:400;line-height:1.9;color:rgba(246,246,243,.5)}
+.priv-note{font-size:13px;line-height:1.95;color:rgba(246,246,243,.38);max-width:660px}
+.priv-note a{color:rgba(246,246,243,.7);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- faq ---------- */
+.faq{padding:120px 40px 0;display:flex;flex-wrap:wrap;gap:44px 80px}
+.faq-l{flex:0 1 300px;min-width:250px;display:flex;flex-direction:column;gap:16px}
+.faq-l h2{font-size:36px;line-height:1.45}
+.faq-r{flex:1 1 460px;min-width:300px;display:flex;flex-direction:column}
+.qa{border-top:1px solid rgba(20,20,19,.09);display:flex;flex-direction:column}
+.qa:last-of-type{border-bottom:1px solid rgba(20,20,19,.09)}
+.q{padding:26px 0;display:flex;align-items:center;justify-content:space-between;gap:24px;cursor:pointer;background:none;border:0;font:inherit;text-align:left;font-size:17px;font-weight:500;letter-spacing:.02em;color:#1F1F1D;width:100%}
+.q .caretbox{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(20,20,19,.12);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.qa.open .caretbox{transform:rotate(180deg)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.22,.61,.36,1)}
+.qa.open .a{grid-template-rows:1fr}
+.a > div{overflow:hidden}
+.a p{margin:0;padding:0 0 26px;font-size:15px;font-weight:400;line-height:2;color:#7A7A74;max-width:560px}
+
+/* ---------- get / footer ---------- */
+.get{padding:140px 40px 0;display:flex;flex-direction:column;align-items:center;gap:34px;text-align:center}
+.get img.appicon{width:104px;height:104px;border-radius:24px}
+.get h2{font-size:52px}
+.foot{margin-top:120px;padding:34px 40px 56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 30px;border-top:1px solid rgba(20,20,19,.08)}
+.foot-l{display:flex;align-items:center;gap:2px;font-size:17px;font-weight:300;color:#3A3A36}
+.foot-r{display:flex;flex-wrap:wrap;align-items:center;gap:14px 30px;font-size:13px}
+.foot-r a{color:#8A8A84}
+.foot-r a:hover{color:#141413}
+.copy{color:#B4B4AE;letter-spacing:.04em}
+
+/* ---------- motion ---------- */
+[data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1)}
+[data-reveal="in"]{opacity:1;transform:none}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes blink{0%,100%{opacity:.28}50%{opacity:0}}
+
+@media (max-width:900px){
+  h1{font-size:46px}
+  h2{font-size:32px}
+  .get h2{font-size:34px}
+  .faq-l h2{font-size:28px}
+  .sec,.look,.faq{padding-left:22px;padding-right:22px}
+  .hero{padding:56px 22px 0}
+  .hdr-in,.strip-in,.priv-in,.get,.foot{padding-left:22px;padding-right:22px}
+  .priv-in{padding-top:80px;padding-bottom:80px}
+  .glance-r{position:static;width:290px}
+  .step{min-height:0;padding:22px 0}
+  .step-b{padding-left:0}
+  .card{padding:36px 18px}
+  .nav .lnk{display:none}
+  .get{padding-top:90px}
+  .sec{padding-top:90px}
+  .look{padding-top:90px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a5 5 0 010 10h-4M4 9l4-4M4 9l4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 015.5 5H17a2 2 0 012 2v1M3 7.5V17a2 2 0 002 2h14a2 2 0 002-2v-2M3 7.5A2.5 2.5 0 005.5 10H19a2 2 0 012 2v3M17 12.5h.01" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5.5h10a2 2 0 012 2v9a2 2 0 01-2 2H9l-6-6.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M12.5 10l5 4M17.5 10l-5 4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
 <div class="wrap">
 
-<header>
-  <img class="logo" src="logo.png" alt="nokori">
-</header>
+  <!-- ============ header ============ -->
+  <header class="hdr">
+    <div class="row hdr-in">
+      <div class="brand">
+        <img src="icon.png" alt="" width="34" height="34">
+        <div class="word">nok<svg id="logoring" width="15" height="15" viewBox="0 0 40 40" aria-hidden="true" style="margin:0 1px"><circle cx="20" cy="20" r="17" fill="none" stroke="#EAEAE6" stroke-width="4"/><circle cx="20" cy="20" r="17" fill="none" stroke="#B4D8BD" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="72.6 106.8" transform="rotate(-90 20 20)"/></svg>ri</div>
+      </div>
+      <nav class="nav">
+        <a class="lnk" href="#try">さわってみる</a>
+        <a class="lnk" href="#glance">できること</a>
+        <a class="lnk" href="#privacy">プライバシー</a>
+        <a class="btn-store" href="https://apps.apple.com/jp/app/id6796372072">
+          <span class="k">DOWNLOAD ON</span>
+          <span class="v">App Store</span>
+        </a>
+      </nav>
+    </div>
+  </header>
 
-<p class="lead">今月あと、いくら。</p>
-<p class="updated">開いた瞬間に分かる。それだけのアプリです。</p>
+  <!-- ============ hero ============ -->
+  <section class="row hero">
+    <div class="hero-l">
+      <div class="pill"><span class="dot"></span><span>お小遣い管理を、円ひとつに</span></div>
+      <h1>今月、のこり<br>いくら使える？</h1>
+      <p class="lead">答えは、ひとつの円だけ。予算を決めて、使った額を打つ。<br>それ以外に、このアプリがすることはありません。</p>
+      <div class="cta">
+        <a class="btn-store btn-lg" href="https://apps.apple.com/jp/app/id6796372072">
+          <span class="k">DOWNLOAD ON THE</span>
+          <span class="v">App Store</span>
+        </a>
+        <div class="soon">
+          <span class="k">GOOGLE PLAY</span>
+          <span class="v">Android 版は準備中</span>
+        </div>
+      </div>
+      <p class="fine">iOS 14.0 以降 / iPhone 対応　本体無料・広告なし・登録不要<br>買い切りのプレミアムがあります（月額ではありません）</p>
+    </div>
+    <div class="hero-r">
+      <div class="glow"></div>
+      <div class="phone float"><img src="shot-home.png" alt="nokori のホーム画面。大きな残額と、残りの割合を示す円環" width="390" height="844"></div>
+    </div>
+  </section>
 
-<div class="shots">
-  <img src="shot-home.png" alt="ホーム画面">
-  <img src="shot-stats.png" alt="統計画面">
+  <!-- ============ strip ============ -->
+  <div class="strip">
+    <div class="row strip-in">
+      <div class="chip"><svg width="16" height="16"><use href="#i-close"/></svg>広告なし</div>
+      <div class="chip"><svg width="16" height="16"><use href="#i-close"/></svg>アカウント登録なし</div>
+      <div class="chip"><svg width="16" height="16"><use href="#i-close"/></svg>グラフなし</div>
+      <div class="chip" style="color:#2A2A28"><svg width="16" height="16"><use href="#i-check"/></svg>記録は開発者に送られない</div>
+    </div>
+  </div>
+
+  <!-- ============ 01 try ============ -->
+  <section class="row sec" id="try">
+    <div class="demo-top" data-reveal>
+      <div class="sec-head">
+        <div class="eyebrow">01 — TRY IT HERE</div>
+        <h2>ここで、打ってみてください。</h2>
+        <p class="body">右のキーで金額を入力して保存。左の円が、その場で減ります。<br>アプリでの操作も、これと同じです。</p>
+      </div>
+      <button class="ghost" id="reset"><svg width="15" height="15"><use href="#i-undo"/></svg>最初から</button>
+    </div>
+
+    <div class="demo">
+      <div class="card" data-reveal>
+        <div class="ringbox">
+          <svg viewBox="0 0 340 340" aria-hidden="true">
+            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+              <stop id="rg0" offset="0%" stop-color="#9FC1DC"/><stop id="rg1" offset="100%" stop-color="#B4D8BD"/>
+            </linearGradient></defs>
+            <circle cx="170" cy="170" r="158" fill="none" stroke="#EAEAE6" stroke-width="3.2"/>
+            <circle id="arc" cx="170" cy="170" r="158" fill="none" stroke="url(#rg)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="992.7 992.7" stroke-dashoffset="0"/>
+          </svg>
+          <div class="ringtxt">
+            <div class="amt"><b id="d-amt">45,000</b><i>円</i></div>
+            <div class="pct" id="d-pct">100.0%</div>
+            <div class="hr"></div>
+            <div class="meta">
+              <div><svg width="16" height="16" style="color:#2A2A28"><use href="#i-wallet"/></svg><b id="d-used">0</b><i>円</i></div>
+              <div class="sep"></div>
+              <div><svg width="16" height="16" style="color:#2A2A28"><use href="#i-cal"/></svg><b>16</b><i>days</i></div>
+            </div>
+          </div>
+        </div>
+        <div class="toastbar">
+          <div class="hint" id="d-hint">予算 45,000円 でためしています</div>
+          <div class="toast" id="d-toast" hidden>
+            <span id="d-toasttext"></span>
+            <button id="undo"><svg width="14" height="14"><use href="#i-undo"/></svg>取り消す</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pad">
+        <div class="grab"></div>
+        <div class="padlbl">EXPENSE</div>
+        <div class="padin" id="d-inbox"><b id="d-in">0</b><i>円</i><span class="caret"></span></div>
+        <div class="keys" id="keys"></div>
+        <button class="save" id="save"><svg width="17" height="17"><use href="#i-check"/></svg>保存</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 glance ============ -->
+  <section class="row sec glance" id="glance">
+    <div class="glance-l">
+      <div class="sec-head" data-reveal style="padding-bottom:40px">
+        <div class="eyebrow">02 — GLANCE</div>
+        <h2>色は、言葉より速い。</h2>
+        <p class="body">スクロールすると、右の画面が今月を進みます。数字を読む前に、どのあたりかが分かる。それがこのアプリの全部です。</p>
+      </div>
+      <div class="step on" data-step="0">
+        <div class="step-h"><div class="num">01</div><div class="step-t">月のはじめ</div></div>
+        <div class="step-b">予算を決めた瞬間、円は満ちています。ここから減っていくだけ。使い切る計画も、貯める目標も設定しません。</div>
+      </div>
+      <div class="step" data-step="1">
+        <div class="step-h"><div class="num">02</div><div class="step-t">のこりわずか</div></div>
+        <div class="step-b">弧が短くなり、黄から橙へ。残り日数と並べて見えるので、1日あたりいくらかが自然に分かります。</div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-h"><div class="num">03</div><div class="step-t">超えてしまった日</div></div>
+        <div class="step-b">円は淡い赤で閉じ、金額はマイナスに。それだけです。叱りも、赤い警告もありません。</div>
+      </div>
+    </div>
+    <div class="glance-r">
+      <div class="phone stack" id="stack">
+        <img src="shot-home.png" class="on" data-i="0" alt="残額に余裕があるときのホーム画面">
+        <img src="shot-low.png" data-i="1" alt="残りが少なくなり円環が橙に変わったホーム画面">
+        <img src="shot-over.png" data-i="2" alt="予算を超えて円環が淡い赤になったホーム画面">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 look back ============ -->
+  <section class="row look">
+    <div class="phone" data-reveal style="flex:0 0 auto;width:390px;max-width:100%">
+      <img src="shot-calendar.png" alt="カレンダー画面。金額を並べず濃淡のドットだけで使った日を示す" width="390" height="844">
+    </div>
+    <div data-reveal style="flex:1 1 420px;min-width:300px;display:flex;flex-direction:column;gap:18px">
+      <div class="eyebrow">03 — LOOK BACK</div>
+      <h2>ふりかえるのは、<br>見たいときだけ。</h2>
+      <p class="body">履歴とカレンダーはメニューの奥にあります。ホームには出てきません。カレンダーは金額を並べず、濃淡のドットだけ。使った日のリズムが、読むより先に見えます。</p>
+      <div class="mini">
+        <div><h3>履歴</h3><p>左スワイプで編集・削除。削除もすぐ取り消せます。</p></div>
+        <div><h3>書き出し</h3><p>全期間を CSV で。いつでも持ち出せます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 privacy ============ -->
+  <section class="priv" id="privacy">
+    <div class="row priv-in">
+      <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:34px">
+        <div class="eyebrow">04 — PRIVACY</div>
+        <h2>登録した金額は、<br>開発者に送られません。</h2>
+        <p class="body">アカウントもログインもありません。開発者のサーバーが存在しないので、あなたが入力した記録が開発者に届くことはありません。銀行口座の連携も、レシートの送信も、行動履歴の収集もしません。</p>
+      </div>
+      <div class="cards" data-reveal>
+        <div><h3>収集ゼロ</h3><p>通信するのはプレミアムの購入と復元のときだけ。記録がその通信に乗ることはありません。</p></div>
+        <div><h3>追跡ゼロ</h3><p>解析 SDK も広告 ID も入っていません。何人が使っているかも分かりません。</p></div>
+        <div><h3>いつでも消せる</h3><p>設定から全データを初期化できます。開発者側に残るものはありません。</p></div>
+      </div>
+      <p class="priv-note" data-reveal>記録は端末の中にあります。端末の自動バックアップ（あなた自身の iCloud）には含まれるので、機種変更してもそのまま戻ります。これは iOS の仕組みで、開発者が中身を見ることはできません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+    </div>
+  </section>
+
+  <!-- ============ 05 faq ============ -->
+  <section class="row faq" id="faq">
+    <div class="faq-l" data-reveal>
+      <div class="eyebrow">05 — FAQ</div>
+      <h2>よくある質問</h2>
+      <p style="margin:0;font-size:14px;line-height:1.9;color:#9A9A94">項目を押すと開きます。</p>
+    </div>
+    <div class="faq-r" data-reveal id="faqs"></div>
+  </section>
+
+  <!-- ============ get ============ -->
+  <section class="row get" id="get">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:34px">
+      <img class="appicon" src="icon.png" alt="" width="104" height="104">
+      <h2>今月のこりを、<br>ひとつの円で。</h2>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px">
+        <a class="btn-store btn-lg btn-xl" href="https://apps.apple.com/jp/app/id6796372072">
+          <span class="k">DOWNLOAD ON THE</span>
+          <span class="v">App Store</span>
+        </a>
+      </div>
+      <p class="fine">iOS 14.0 以降 / iPhone 対応　本体無料<br>Android 版は準備中です</p>
+    </div>
+  </section>
+
+  <!-- ============ footer ============ -->
+  <footer class="row foot">
+    <div class="foot-l">nok<svg width="12" height="12" viewBox="0 0 40 40" aria-hidden="true" style="margin:0 1px"><circle cx="20" cy="20" r="17" fill="none" stroke="#E3E3DF" stroke-width="3.4"/><circle cx="20" cy="20" r="17" fill="none" stroke="#B4D8BD" stroke-width="4" stroke-linecap="round" stroke-dasharray="72.6 106.8" transform="rotate(-90 20 20)"/></svg>ri</div>
+    <div class="foot-r">
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="mailto:nokori.app@gmail.com">お問い合わせ</a>
+      <span class="copy">© 2026 peronasu</span>
+    </div>
+  </footer>
+
 </div>
 
-<h2>できること</h2>
-<ul>
-  <li>残額 / 残額率 / 今月の使用額 / 残り日数 / 1日あたり使える額</li>
-  <li>金額を打って保存の 2 アクション。日付もメモも費目も任意</li>
-  <li>締め日の設定、前月からの繰越、収入の記録</li>
-  <li>履歴・カレンダー・費目別の統計</li>
-  <li>週のふりかえりと、残額が少なくなったときのお知らせ</li>
-  <li>CSV での書き出しと読み込み（機種変更のときに）</li>
-</ul>
+<script>
+(function () {
+  'use strict';
 
-<h2>プレミアム（買い切り）</h2>
-<p>一度だけのお支払いです。月額ではありません。</p>
-<ul>
-  <li>画面の着せ替え（ダーク / セピア）</li>
-  <li>定期支出の自動計上（家賃やサブスクを毎月同じ日に）</li>
-  <li>費目ごとの上限額</li>
-  <li>ホーム画面ウィジェット</li>
-</ul>
-<p class="note">無料のままでも、上に挙げた「できること」はすべて使えます。</p>
+  // ---------- ring colors (matches the app: store/concept.md) ----------
+  function ringColors(pct, over) {
+    if (over) return ['#E6A79E', '#E6A79E'];
+    if (pct >= 0.60) return ['#9FC1DC', '#B4D8BD'];
+    if (pct >= 0.35) return ['#B4D8BD', '#EFE0A2'];
+    if (pct >= 0.15) return ['#EFE0A2', '#F0C39C'];
+    return ['#F0C39C', '#E6A79E'];
+  }
 
-<h2>プライバシー</h2>
-<p><strong>情報を収集しません。</strong> ログインもアカウントもありません。
-あなたの記録は端末から出ていきません。広告もありません。</p>
-<p><a href="privacy.html">プライバシーポリシー</a></p>
+  var fmt = function (n) {
+    var neg = n < 0;
+    var s = Math.abs(Math.round(n)).toLocaleString('en-US');
+    return neg ? '−' + s : s;
+  };
 
-<h2>お問い合わせ</h2>
-<p>ご意見・不具合のご報告は
-<a href="mailto:nokori.app@gmail.com">nokori.app@gmail.com</a> までお願いします。</p>
+  // ---------- interactive demo ----------
+  var BUDGET = 45000;
+  var CIRC = 2 * Math.PI * 158;
+  var remaining = BUDGET, prevRemaining = null, input = '', toastTimer = null, raf = null;
 
-<footer>
-  nokori
-</footer>
+  var arc = document.getElementById('arc');
+  var rg0 = document.getElementById('rg0'), rg1 = document.getElementById('rg1');
+  var elAmt = document.getElementById('d-amt'), elPct = document.getElementById('d-pct'), elUsed = document.getElementById('d-used');
+  var elIn = document.getElementById('d-in'), elInBox = document.getElementById('d-inbox');
+  var elSave = document.getElementById('save'), elHint = document.getElementById('d-hint');
+  var elToast = document.getElementById('d-toast'), elToastText = document.getElementById('d-toasttext');
 
-</div>
+  arc.style.strokeDasharray = CIRC + ' ' + CIRC;
+
+  function paint(value) {
+    var over = value < 0;
+    var pct = Math.max(0, Math.min(1, value / BUDGET));
+    var c = ringColors(pct, over);
+    rg0.setAttribute('stop-color', c[0]);
+    rg1.setAttribute('stop-color', c[1]);
+    arc.style.strokeDashoffset = CIRC * (1 - (over ? 1 : pct));
+    elAmt.textContent = fmt(value);
+    elPct.textContent = over ? '0%' : (pct * 100).toFixed(1) + '%';
+    elUsed.textContent = fmt(Math.max(0, BUDGET - value));
+  }
+
+  function tween(from, to, dur) {
+    if (raf) cancelAnimationFrame(raf);
+    var t0 = performance.now();
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      paint(from + (to - from) * e);
+      if (p < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+
+  function syncInput() {
+    var has = input.length > 0 && parseInt(input, 10) > 0;
+    elIn.textContent = has ? parseInt(input, 10).toLocaleString('en-US') : '0';
+    elInBox.classList.toggle('on', has);
+    elSave.classList.toggle('on', has);
+  }
+
+  var KEYS = ['1','2','3','4','5','6','7','8','9','000','0','back'];
+  var keysEl = document.getElementById('keys');
+  KEYS.forEach(function (k) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    if (k === 'back') {
+      b.innerHTML = '<svg width="22" height="22" style="color:#5A5A54"><use href="#i-back"/></svg>';
+      b.setAttribute('aria-label', '1文字消す');
+    } else {
+      b.textContent = k;
+      if (k === '000') b.className = 'tri';
+    }
+    b.addEventListener('click', function () {
+      if (k === 'back') { input = input.slice(0, -1); }
+      else {
+        var next = (input + k).replace(/^0+(?=\d)/, '');
+        if (next.replace(/\D/g, '').length > 7) return;
+        input = next;
+      }
+      syncInput();
+    });
+    keysEl.appendChild(b);
+  });
+
+  function showToast(text) {
+    elToastText.textContent = text;
+    elToast.hidden = false;
+    elHint.hidden = true;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 4200);
+  }
+  function hideToast() { elToast.hidden = true; elHint.hidden = false; }
+
+  elSave.addEventListener('click', function () {
+    var amt = parseInt(input || '0', 10);
+    if (!amt) return;
+    prevRemaining = remaining;
+    var to = remaining - amt;
+    tween(remaining, to, 520);
+    remaining = to;
+    input = ''; syncInput();
+    showToast(fmt(amt) + '円 を登録しました');
+  });
+
+  document.getElementById('undo').addEventListener('click', function () {
+    if (prevRemaining == null) return;
+    tween(remaining, prevRemaining, 420);
+    remaining = prevRemaining; prevRemaining = null;
+    clearTimeout(toastTimer); hideToast();
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    tween(remaining, BUDGET, 520);
+    remaining = BUDGET; prevRemaining = null; input = '';
+    syncInput(); clearTimeout(toastTimer); hideToast();
+  });
+
+  paint(BUDGET);
+  syncInput();
+
+  // ---------- FAQ (answers verified against the shipped app) ----------
+  var QA = [
+    ['収入は記録できますか？', 'できます。収入を記録して、それを今月の予算に含めるかどうかも選べます。ただし貯金の目標を立てる機能はありません。扱うのは「今月あといくら使えるか」だけです。'],
+    ['予算を使い切ったらどうなりますか？', '円が淡い赤で一周し、金額がマイナス表示に変わります。通知で叱ったり、赤く警告したりはしません。'],
+    ['機種変更のとき、データは移せますか？', '移せます。端末の自動バックアップ（iCloud）に含まれるので、多くの場合はそのまま戻ります。手動で持ち出したいときは、設定から CSV を書き出して新しい端末で読み込んでください。開発者のサーバーを経由するクラウド同期はありません。'],
+    ['予算の開始日は変えられますか？', 'はい。給料日に合わせて毎月1〜28日のあいだで締め日を設定できます。前月の残りを繰り越すかどうかも選べます。'],
+    ['有料ですか？', '本体は無料で、広告もありません。もう少し使いたい方向けに買い切りのプレミアムがあります。月額ではなく一度きりのお支払いで、定期支出の自動計上・費目ごとの上限額・画面の着せ替え（ダーク / セピア）が使えます。無料のままでも、このページに書いたことはすべてできます。'],
+    ['費目で分類できますか？', 'できますが、既定ではオフです。金額を打って保存の2アクションで終えられるよう、日付もメモも費目もすべて任意にしてあります。使わない人は一生使わなくて済みます。'],
+    ['Android 版はありますか？', 'いま準備中です。Google Play で公開するには12人以上に14日間テストしてもらう必要があるため、その段階にあります。']
+  ];
+  var faqBox = document.getElementById('faqs');
+  QA.forEach(function (pair) {
+    var wrap = document.createElement('div');
+    wrap.className = 'qa';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'q'; btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span></span><span class="caretbox"><svg width="15" height="15" style="color:#6E6E68"><use href="#i-down"/></svg></span>';
+    btn.firstChild.textContent = pair[0];
+    var ans = document.createElement('div');
+    ans.className = 'a';
+    ans.innerHTML = '<div><p></p></div>';
+    ans.querySelector('p').textContent = pair[1];
+    btn.addEventListener('click', function () {
+      var open = wrap.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    wrap.appendChild(btn); wrap.appendChild(ans);
+    faqBox.appendChild(wrap);
+  });
+
+  // ---------- reveal on scroll ----------
+  if ('IntersectionObserver' in window) {
+    var rev = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.setAttribute('data-reveal', 'in'); rev.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { rev.observe(el); });
+
+    // ---------- scroll-driven screenshot swap ----------
+    var steps = [].slice.call(document.querySelectorAll('[data-step]'));
+    var shots = [].slice.call(document.querySelectorAll('#stack img'));
+    var stepObs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = Number(e.target.getAttribute('data-step'));
+        steps.forEach(function (s, j) { s.classList.toggle('on', j === i); });
+        shots.forEach(function (img, j) { img.classList.toggle('on', j === i); });
+      });
+    }, { threshold: 0.5 });
+    steps.forEach(function (s) { stepObs.observe(s); });
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach(function (el) { el.setAttribute('data-reveal', 'in'); });
+  }
+})();
+</script>
 </body>
 </html>
