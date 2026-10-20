@@ -4,12 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nokori — 今月、のこりいくら使える？</title>
-<meta name="description" content="今月あといくら使えるか。それだけが分かる、静かなお小遣い帳。開くと大きな数字がひとつ。記録は2アクション。">
+<meta name="description" content="今月あといくら使えるか。それだけが分かる、静かなお小遣い帳。開くと大きな数字がひとつ。記録は2アクション。iPhone と Android に対応。">
+<meta name="theme-color" content="#F1F0EC">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://aburyaagekz0208-wq.github.io/nokori/">
 <meta property="og:title" content="nokori — 今月、のこりいくら使える？">
 <meta property="og:description" content="今月あといくら使えるか。それだけが分かる、静かなお小遣い帳。">
-<meta property="og:image" content="icon.png">
+<!-- SNS のカードは相対パスを読まないので、絶対 URL で書く -->
+<meta property="og:image" content="https://aburyaagekz0208-wq.github.io/nokori/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://aburyaagekz0208-wq.github.io/nokori/og.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +28,8 @@ body{background:#F1F0EC;color:#141413;font-family:'Inter','Noto Sans JP',-apple-
 a{color:#3A3A36;text-decoration:none}
 img{max-width:100%;display:block}
 
-.wrap{width:100%;display:flex;flex-direction:column;align-items:center;background:#F1F0EC;position:relative}
+/* 背景の光がはみ出すと、スマホで画面が縮んで見える。clip ならヘッダーの sticky は効いたまま */
+.wrap{width:100%;display:flex;flex-direction:column;align-items:center;background:#F1F0EC;position:relative;overflow-x:clip}
 .row{width:1240px;max-width:100%}
 
 /* ---------- header ---------- */
@@ -45,9 +52,8 @@ img{max-width:100%;display:block}
 .btn-lg .v{font-size:18px}
 .btn-xl{height:62px;padding:0 32px;border-radius:31px}
 .btn-xl .v{font-size:19px}
-.soon{display:flex;flex-direction:column;justify-content:center;gap:2px;height:60px;padding:0 28px;border-radius:30px;background:#FBFBF9;border:1px solid rgba(20,20,19,.09)}
-.soon .k{font-size:10px;font-weight:400;letter-spacing:.16em;color:#A8A8A2;line-height:1}
-.soon .v{font-size:15px;font-weight:400;letter-spacing:.02em;color:#8A8A84;line-height:1.15}
+/* Android の人には Google Play を先に出す (data-os は末尾のスクリプトで付ける) */
+[data-os="android"] .cta .gp,[data-os="android"] .get-btns .gp{order:-1}
 
 /* ---------- hero ---------- */
 .hero{padding:96px 40px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:60px 70px}
@@ -60,7 +66,7 @@ h1{margin:0;font-size:72px;font-weight:300;line-height:1.32;letter-spacing:.005e
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:4px}
 .fine{font-size:13px;font-weight:400;letter-spacing:.04em;color:#A8A8A2;line-height:1.9}
 .hero-r{flex:0 0 auto;position:relative;width:390px;max-width:100%;display:flex;justify-content:center}
-.glow{position:absolute;top:60px;left:50%;transform:translateX(-50%);width:660px;height:660px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+.glow{position:absolute;top:60px;left:50%;transform:translateX(-50%);width:660px;height:660px;max-width:100vw;max-height:100vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
 .phone{position:relative;width:390px;max-width:100%;border-radius:38px;overflow:hidden;box-shadow:0 22px 48px rgba(20,20,19,.10);border:1px solid rgba(20,20,19,.07)}
 .float{animation:floatY 9s ease-in-out infinite}
 
@@ -134,6 +140,54 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
 .stack img:first-child{position:relative}
 .stack img.on{opacity:1}
 
+/* ---------- widget & themes ---------- */
+.wt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:56px 80px}
+.wt-l{flex:1 1 400px;min-width:300px;display:flex;flex-direction:column;gap:26px}
+.themes{display:flex;flex-wrap:wrap;gap:10px}
+.th{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 8px;border-radius:22px;border:1px solid rgba(20,20,19,.1);background:none;cursor:pointer;font:inherit;font-size:14px;letter-spacing:.04em;color:#6E6E68;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.th:hover{background:#FBFBF9}
+.th[aria-pressed="true"]{background:#FBFBF9;border-color:#1A1A18;color:#141413}
+.sw{width:28px;height:28px;border-radius:50%;position:relative;background:conic-gradient(var(--r0),var(--r1) 234deg,var(--track) 234deg)}
+.sw::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--surface)}
+.th-hint{margin:-12px 0 0;font-size:13px;letter-spacing:.04em;color:#A8A8A2}
+.prem{display:flex;flex-direction:column;gap:14px;padding:26px 28px;border-radius:22px;background:#FBFBF9;border:1px solid rgba(20,20,19,.05)}
+.prem h3{margin:0;font-size:15px;font-weight:500;color:#2A2A28}
+.prem ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px 20px}
+.prem li{display:flex;align-items:center;gap:9px;font-size:14px;color:#5A5A54}
+.prem li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:#B4D8BD}
+.prem p{margin:0;font-size:13px;line-height:1.9;color:#A8A8A2}
+
+/* 壁紙の上に、アプリとウィジェット。中の寸法はすべて em で、幅 58em に収まる */
+.wt-r{flex:0 0 auto;max-width:100%}
+.wall{font-size:min(10px,calc((100vw - 44px) / 58));display:flex;align-items:center;justify-content:center;gap:4em;padding:4em;border-radius:4em;background:linear-gradient(180deg,#AEB2A7 0%,#9A9F93 100%);
+  --bg:#F6F6F4;--surface:#FBFBF9;--ink:#1F1F1D;--muted:#8A8A84;--faint:#B4B4AE;--track:#EAEAE6;--r0:#9FC1DC;--r1:#B4D8BD}
+.wall svg{display:block;width:100%;height:100%;overflow:visible}
+.wall .trk{fill:none;stroke:var(--track);transition:stroke .6s ease}
+.wall .arc{fill:none;stroke-linecap:round}
+.wall stop{transition:stop-color .6s ease}
+.mph{position:relative;flex:none;width:22em;height:47.6em;border-radius:3.4em;background:var(--bg);box-shadow:0 1.6em 3.4em rgba(20,20,19,.16);overflow:hidden;transition:background .6s ease}
+.mph-top{position:absolute;top:2.7em;left:2.2em;display:flex;align-items:center;gap:1.7em;font-size:1em;letter-spacing:.14em;color:var(--ink);transition:color .6s ease}
+.mph-top svg{width:1.5em;height:1.5em}
+.mph-ring{position:absolute;top:14em;left:2.05em;width:17.9em;height:17.9em}
+.mph-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mph-amt{font-size:2.3em;font-weight:300;letter-spacing:-.01em;line-height:1;color:var(--ink);transition:color .6s ease}
+.mph-amt i{font-size:.38em;font-style:normal;font-weight:400;margin-left:.2em}
+.mph-pct{margin-top:.75em;font-size:1.05em;color:var(--muted);transition:color .6s ease}
+.mph-day{margin-top:.35em;font-size:.8em;color:var(--faint);transition:color .6s ease}
+.mph-hr{margin-top:.9em;width:8em;height:1px;background:var(--track);transition:background .6s ease}
+.mph-meta{margin-top:.8em;display:flex;align-items:center;gap:.6em;font-size:.82em;color:var(--ink);transition:color .6s ease}
+.mph-meta span{width:1px;height:1.2em;background:var(--track)}
+.mph-fab{position:absolute;left:50%;top:41.2em;width:4.4em;height:4.4em;margin-left:-2.2em;border-radius:50%;background:var(--surface);box-shadow:0 .5em 1.2em rgba(20,20,19,.12);display:flex;align-items:center;justify-content:center;transition:background .6s ease}
+.mph-fab svg{width:1.6em;height:1.6em}
+.wcol{flex:none;display:flex;flex-direction:column;align-items:center;gap:.9em}
+.wdg{position:relative;width:24em;height:24em;border-radius:3.34em;background:var(--surface);box-shadow:0 .6em 1.8em rgba(20,20,19,.12);transition:background .6s ease}
+.wdg-in{position:absolute;inset:2.43em}
+.wdg-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.46em;white-space:nowrap}
+.wdg-amt{font-size:2.85em;font-weight:300;line-height:1.1;color:var(--ink);transition:color .6s ease}
+.wdg-pct{font-size:1.67em;line-height:1.2;color:var(--muted);transition:color .6s ease}
+.wdg-sub{font-size:1.12em;line-height:1.2;color:var(--faint);transition:color .6s ease}
+.wlbl{font-size:1.5em;color:#fff;letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+
 /* ---------- lookback ---------- */
 .look{padding:150px 40px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:56px 80px}
 .mini{display:flex;flex-wrap:wrap;gap:14px;padding-top:16px}
@@ -188,6 +242,10 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes blink{0%,100%{opacity:.28}50%{opacity:0}}
 
+/* 横幅 1000px 前後で「いくら使／える？」と割れないように */
+@media (max-width:1180px) and (min-width:901px){
+  h1{font-size:60px}
+}
 @media (max-width:900px){
   h1{font-size:46px}
   h2{font-size:32px}
@@ -202,6 +260,11 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
   .step-b{padding-left:0}
   .card{padding:36px 18px}
   .nav .lnk{display:none}
+  /* 狭い画面のヘッダーは、その人の端末のストアだけ */
+  .hdr .gp{display:none}
+  [data-os="android"] .hdr .gp{display:flex}
+  [data-os="android"] .hdr .as{display:none}
+  .wall{font-size:min(10px,calc((100vw - 44px) / 55));gap:3em;padding:3em}
   .get{padding-top:90px}
   .sec{padding-top:90px}
   .look{padding-top:90px}
@@ -238,10 +301,15 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
       <nav class="nav">
         <a class="lnk" href="#try">さわってみる</a>
         <a class="lnk" href="#glance">できること</a>
+        <a class="lnk" href="#widget">ウィジェット</a>
         <a class="lnk" href="#privacy">プライバシー</a>
-        <a class="btn-store" href="https://apps.apple.com/jp/app/id6796372072">
+        <a class="btn-store as" href="https://apps.apple.com/jp/app/id6796372072">
           <span class="k">DOWNLOAD ON</span>
           <span class="v">App Store</span>
+        </a>
+        <a class="btn-store gp" href="https://play.google.com/store/apps/details?id=io.github.aburyaagekz0208wq.nokori">
+          <span class="k">GET IT ON</span>
+          <span class="v">Google Play</span>
         </a>
       </nav>
     </div>
@@ -254,16 +322,16 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
       <h1>今月、のこり<br>いくら使える？</h1>
       <p class="lead">答えは、ひとつの円だけ。予算を決めて、使った額を打つ。<br>それ以外に、このアプリがすることはありません。</p>
       <div class="cta">
-        <a class="btn-store btn-lg" href="https://apps.apple.com/jp/app/id6796372072">
+        <a class="btn-store btn-lg as" href="https://apps.apple.com/jp/app/id6796372072">
           <span class="k">DOWNLOAD ON THE</span>
           <span class="v">App Store</span>
         </a>
-        <div class="soon">
-          <span class="k">GOOGLE PLAY</span>
-          <span class="v">Android 版は準備中</span>
-        </div>
+        <a class="btn-store btn-lg gp" href="https://play.google.com/store/apps/details?id=io.github.aburyaagekz0208wq.nokori">
+          <span class="k">GET IT ON</span>
+          <span class="v">Google Play</span>
+        </a>
       </div>
-      <p class="fine">iOS 15.0 以降 / iPhone 対応　本体無料・広告なし・登録不要<br>買い切りのプレミアムがあります（月額ではありません）</p>
+      <p class="fine">iPhone（iOS 15.0 以降）/ Android（7.0 以降）<br>本体無料・広告なし・登録不要。iPhone 版には買い切りのプレミアムがあります</p>
     </div>
     <div class="hero-r">
       <div class="glow"></div>
@@ -276,7 +344,7 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
     <div class="row strip-in">
       <div class="chip"><svg width="16" height="16"><use href="#i-close"/></svg>広告なし</div>
       <div class="chip"><svg width="16" height="16"><use href="#i-close"/></svg>アカウント登録なし</div>
-      <div class="chip"><svg width="16" height="16"><use href="#i-close"/></svg>グラフなし</div>
+      <div class="chip"><svg width="16" height="16"><use href="#i-close"/></svg>銀行連携なし</div>
       <div class="chip" style="color:#2A2A28"><svg width="16" height="16"><use href="#i-check"/></svg>記録は開発者に送られない</div>
     </div>
   </div>
@@ -296,7 +364,7 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
       <div class="card" data-reveal>
         <div class="ringbox">
           <svg viewBox="0 0 340 340" aria-hidden="true">
-            <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+            <defs><linearGradient id="rg" x1="1" y1="1" x2="0" y2="0">
               <stop id="rg0" offset="0%" stop-color="#9FC1DC"/><stop id="rg1" offset="100%" stop-color="#B4D8BD"/>
             </linearGradient></defs>
             <circle cx="170" cy="170" r="158" fill="none" stroke="#EAEAE6" stroke-width="3.2"/>
@@ -362,27 +430,96 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
     </div>
   </section>
 
-  <!-- ============ 03 look back ============ -->
+  <!-- ============ 03 widget & themes ============ -->
+  <!-- 色は lib/app/theme/app_palette.dart の実値。ウィジェットの寸法は
+       ios/AllowanceWidget/AllowanceWidget.swift (158pt 角・余白 16pt・弧は辺の 3.6%) -->
+  <section class="row sec wt" id="widget">
+    <div class="wt-l" data-reveal>
+      <div class="sec-head">
+        <div class="eyebrow">03 — WIDGET &amp; THEMES</div>
+        <h2>開かなくても、<br>残りが分かる。</h2>
+        <p class="body">ホーム画面のウィジェットは、今月あといくら使えるかと、円環ひとつだけ。色は、アプリで選んだ着せ替えと揃います。</p>
+      </div>
+      <div class="themes" id="themes" role="group" aria-label="着せ替えの色"></div>
+      <p class="th-hint">色を選ぶと、アプリとウィジェットが着せ替わります。</p>
+      <div class="prem">
+        <h3>プレミアム（買い切り）</h3>
+        <ul>
+          <li>ホーム画面ウィジェット</li>
+          <li>画面の着せ替え（5色）</li>
+          <li>定期支出の自動計上</li>
+          <li>費目ごとの上限額</li>
+        </ul>
+        <p>一度きりのお支払いで、月額ではありません。いまは iPhone 版のみで、Android 版は準備中です。</p>
+      </div>
+    </div>
+    <div class="wt-r" data-reveal>
+      <div class="wall" id="wall" role="img" aria-label="nokori のホーム画面と、ホーム画面に置いたウィジェット。どちらも選んだ色で表示される">
+        <div class="mph">
+          <div class="mph-top">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span>2026 / 07 / 16</span>
+          </div>
+          <div class="mph-ring">
+            <svg viewBox="0 0 100 100">
+              <defs><!-- 円は -90° 回してあるので、右下→左上で 12 時の始点が青・終点が緑になる -->
+              <linearGradient id="wg" x1="1" y1="1" x2="0" y2="0"><stop offset="0%" style="stop-color:var(--r0)"/><stop offset="100%" style="stop-color:var(--r1)"/></linearGradient></defs>
+              <circle class="trk" cx="50" cy="50" r="49.2" stroke-width="1.1"/>
+              <circle class="arc" cx="50" cy="50" r="49.2" stroke-width="1.6" stroke="url(#wg)" stroke-dasharray="200.3 309.1" transform="rotate(-90 50 50)"/>
+            </svg>
+            <div class="mph-txt">
+              <div class="mph-amt">32,400<i>円</i></div>
+              <div class="mph-pct">64.8%</div>
+              <div class="mph-day">1日 2,025円</div>
+              <div class="mph-hr"></div>
+              <div class="mph-meta">17,600円<span></span>16 days</div>
+            </div>
+          </div>
+          <div class="mph-fab"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="wcol">
+          <div class="wdg">
+            <div class="wdg-in">
+              <svg viewBox="0 0 100 100">
+                <circle class="trk" cx="50" cy="50" r="48.2" stroke-width="2.7"/>
+                <circle class="arc" cx="50" cy="50" r="48.2" stroke-width="3.6" stroke="url(#wg)" stroke-dasharray="196.2 302.8" transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="wdg-txt">
+                <div class="wdg-amt">32,400円</div>
+                <div class="wdg-pct">64.8%</div>
+                <div class="wdg-sub">あと16日　1日 2,025円</div>
+              </div>
+            </div>
+          </div>
+          <div class="wlbl">nokori</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 look back ============ -->
   <section class="row look">
     <div class="phone" data-reveal style="flex:0 0 auto;width:390px;max-width:100%">
       <img src="shot-calendar.png" alt="カレンダー画面。金額を並べず濃淡のドットだけで使った日を示す" width="390" height="844">
     </div>
     <div data-reveal style="flex:1 1 420px;min-width:300px;display:flex;flex-direction:column;gap:18px">
-      <div class="eyebrow">03 — LOOK BACK</div>
+      <div class="eyebrow">04 — LOOK BACK</div>
       <h2>ふりかえるのは、<br>見たいときだけ。</h2>
-      <p class="body">履歴とカレンダーはメニューの奥にあります。ホームには出てきません。カレンダーは金額を並べず、濃淡のドットだけ。使った日のリズムが、読むより先に見えます。</p>
+      <p class="body">履歴・カレンダー・統計はメニューの奥にあります。ホームには出てきません。カレンダーは金額を並べず、ドットだけ。支出は塗り、収入は輪郭で見分けられます。使った日のリズムが、読むより先に見えます。</p>
       <div class="mini">
-        <div><h3>履歴</h3><p>左スワイプで編集・削除。削除もすぐ取り消せます。</p></div>
-        <div><h3>書き出し</h3><p>全期間を CSV で。いつでも持ち出せます。</p></div>
+        <div><h3>履歴</h3><p>タップかスワイプで修正・削除。削除してもすぐ取り消せます。</p></div>
+        <div><h3>統計</h3><p>何に使ったかを、多い順に。費目を付けたぶんだけ分かれます。</p></div>
+        <div><h3>お知らせ</h3><p>週に一度のふりかえりと、残りが少なくなったとき。初期設定はオフです。</p></div>
+        <div><h3>書き出し</h3><p>全期間を CSV で。機種変更のときは、新しい端末で読み込むだけ。</p></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 04 privacy ============ -->
+  <!-- ============ 05 privacy ============ -->
   <section class="priv" id="privacy">
     <div class="row priv-in">
       <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:34px">
-        <div class="eyebrow">04 — PRIVACY</div>
+        <div class="eyebrow">05 — PRIVACY</div>
         <h2>登録した金額は、<br>開発者に送られません。</h2>
         <p class="body">アカウントもログインもありません。開発者のサーバーが存在しないので、あなたが入力した記録が開発者に届くことはありません。銀行口座の連携も、レシートの送信も、行動履歴の収集もしません。</p>
       </div>
@@ -391,14 +528,14 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
         <div><h3>追跡ゼロ</h3><p>解析 SDK も広告 ID も入っていません。何人が使っているかも分かりません。</p></div>
         <div><h3>いつでも消せる</h3><p>設定から全データを初期化できます。開発者側に残るものはありません。</p></div>
       </div>
-      <p class="priv-note" data-reveal>記録は端末の中にあります。端末の引き継ぎ（あなた自身の iCloud）には含まれますが、新しい端末の初期設定で「前の端末から復元」を選んだときだけ戻ります。あとから入れ直した場合は戻りません。設定の「機種変更の引き継ぎ」からファイルを書き出しておけば確実です。これは iOS の仕組みで、開発者が中身を見ることはできません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      <p class="priv-note" data-reveal>記録は端末の中にあります。端末の引き継ぎ（あなた自身の iCloud / Google アカウント）には含まれますが、新しい端末の初期設定で「前の端末から復元」を選んだときだけ戻ります。あとから入れ直した場合は戻りません。設定の「機種変更の引き継ぎ」からファイルを書き出しておけば、どの端末でも読み込めます。これは OS の仕組みで、開発者が中身を見ることはできません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
     </div>
   </section>
 
-  <!-- ============ 05 faq ============ -->
+  <!-- ============ 06 faq ============ -->
   <section class="row faq" id="faq">
     <div class="faq-l" data-reveal>
-      <div class="eyebrow">05 — FAQ</div>
+      <div class="eyebrow">06 — FAQ</div>
       <h2>よくある質問</h2>
       <p style="margin:0;font-size:14px;line-height:1.9;color:#9A9A94">項目を押すと開きます。</p>
     </div>
@@ -410,13 +547,17 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
     <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:34px">
       <img class="appicon" src="icon.png" alt="" width="104" height="104">
       <h2>今月のこりを、<br>ひとつの円で。</h2>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px">
-        <a class="btn-store btn-lg btn-xl" href="https://apps.apple.com/jp/app/id6796372072">
+      <div class="get-btns" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px">
+        <a class="btn-store btn-lg btn-xl as" href="https://apps.apple.com/jp/app/id6796372072">
           <span class="k">DOWNLOAD ON THE</span>
           <span class="v">App Store</span>
         </a>
+        <a class="btn-store btn-lg btn-xl gp" href="https://play.google.com/store/apps/details?id=io.github.aburyaagekz0208wq.nokori">
+          <span class="k">GET IT ON</span>
+          <span class="v">Google Play</span>
+        </a>
       </div>
-      <p class="fine">iOS 15.0 以降 / iPhone 対応　本体無料<br>Android 版は準備中です</p>
+      <p class="fine">iPhone（iOS 15.0 以降）/ Android（7.0 以降）<br>本体無料・広告なし・登録不要</p>
     </div>
   </section>
 
@@ -435,6 +576,10 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
 <script>
 (function () {
   'use strict';
+
+  // ---------- 端末に合わせてストアのボタンの順番を変える ----------
+  var ua = navigator.userAgent || '';
+  document.documentElement.setAttribute('data-os', /Android/i.test(ua) ? 'android' : (/iPhone|iPad|iPod/i.test(ua) ? 'ios' : 'other'));
 
   // ---------- ring colors (matches the app: store/concept.md) ----------
   function ringColors(pct, over) {
@@ -559,11 +704,13 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
   var QA = [
     ['収入は記録できますか？', 'できます。収入を記録して、それを今月の予算に含めるかどうかも選べます。ただし貯金の目標を立てる機能はありません。扱うのは「今月あといくら使えるか」だけです。'],
     ['予算を使い切ったらどうなりますか？', '円が淡い赤で一周し、金額がマイナス表示に変わります。通知で叱ったり、赤く警告したりはしません。'],
-    ['機種変更のとき、データは移せますか？', '設定の「機種変更の引き継ぎ」からファイルを書き出し、新しい端末で読み込んでください。記録も予算も戻ります。端末の引き継ぎ（iCloud）にも含まれますが、<strong>新しい端末の初期設定で「前の端末から復元」を選んだときだけ</strong>戻ります。あとからストアで入れ直すと空のまま始まるので、書き出しておく方が確実です。開発者のサーバーを経由するクラウド同期はありません。'],
-    ['予算の開始日は変えられますか？', 'はい。給料日に合わせて毎月1〜28日のあいだで締め日を設定できます。前月の残りを繰り越すかどうかも選べます。'],
-    ['有料ですか？', '本体は無料で、広告もありません。もう少し使いたい方向けに買い切りのプレミアムがあります。月額ではなく一度きりのお支払いで、ホーム画面ウィジェット・定期支出の自動計上・費目ごとの上限額・画面の着せ替え（ダーク / セピア）が使えます。無料のままでも、このページに書いたことはすべてできます。'],
+    ['機種変更のとき、データは移せますか？', '設定の「機種変更の引き継ぎ」からファイルを書き出し、新しい端末で読み込んでください。記録も予算も戻ります。ファイルはどの端末でも読み込めます。端末の引き継ぎ（iCloud / Google アカウント）にも含まれますが、新しい端末の初期設定で「前の端末から復元」を選んだときだけ戻ります。あとからストアで入れ直すと空のまま始まるので、書き出しておく方が確実です。開発者のサーバーを経由するクラウド同期はありません。'],
+    ['予算の開始日は変えられますか？', 'はい。給料日に合わせて、締め日を毎月1〜28日か月末から選べます。前月の残りを繰り越すかどうかも選べます。'],
+    ['ドルやユーロでも使えますか？', '使えます。設定の「通貨」で、円・ドル・ユーロから選べます。為替の換算はしないので、切り替えても見えている数字はそのままです。'],
+    ['有料ですか？', '本体は無料で、広告もありません。iPhone 版には、もう少し使いたい方向けの買い切りのプレミアムがあります。月額ではなく一度きりのお支払いで、ホーム画面ウィジェット・画面の着せ替え（ダーク / セピア / スカイ / サクラ / セージ）・定期支出の自動計上・費目ごとの上限額が使えます。Android 版のプレミアムは準備中です。プレミアムと書いたもの以外は、無料のままですべて使えます。'],
+    ['通知は来ますか？', '初期設定ではオフです。設定でオンにすると、週に一度のふりかえりと、残額が少なくなったときにお知らせします。'],
     ['費目で分類できますか？', 'できますが、既定ではオフです。金額を打って保存の2アクションで終えられるよう、日付もメモも費目もすべて任意にしてあります。使わない人は一生使わなくて済みます。'],
-    ['Android 版はありますか？', 'いま準備中です。Google Play で公開するには12人以上に14日間テストしてもらう必要があるため、その段階にあります。']
+    ['Android 版はありますか？', 'あります。Google Play から入れられます（Android 7.0 以降）。記録・履歴・カレンダー・統計などの無料の機能は iPhone 版と同じです。プレミアム（ウィジェットや着せ替えなど）は販売の準備中です。']
   ];
   var faqBox = document.getElementById('faqs');
   QA.forEach(function (pair) {
@@ -584,6 +731,56 @@ h2{margin:0;font-size:46px;font-weight:300;line-height:1.42;letter-spacing:.01em
     wrap.appendChild(btn); wrap.appendChild(ans);
     faqBox.appendChild(wrap);
   });
+
+  // ---------- 着せ替え (lib/app/theme/app_palette.dart の実値) ----------
+  // bgBase, bgSurface, textInk, textMuted, textFaint, ringTrack, ringBlue, ringGreen
+  var THEMES = [
+    ['light', 'ライト', '#F6F6F4', '#FBFBF9', '#1F1F1D', '#8A8A84', '#B4B4AE', '#EAEAE6', '#9FC1DC', '#B4D8BD'],
+    ['dark', 'ダーク', '#161615', '#1D1D1B', '#E8E8E4', '#7E7E78', '#5E5E58', '#2C2C29', '#8FB8D8', '#A3CFAE'],
+    ['sepia', 'セピア', '#F4EFE5', '#FAF6EE', '#362D20', '#9A8B72', '#BFB39B', '#E6DCC9', '#9BB9CE', '#B0CFAE'],
+    ['sky', 'スカイ', '#EEF1F4', '#F5F7F9', '#202529', '#7D8790', '#A6B0B8', '#DAE0E5', '#9FC1DC', '#B4D8C6'],
+    ['sakura', 'サクラ', '#F4EEF0', '#F9F5F6', '#292023', '#907D83', '#B8A6AB', '#E5DADD', '#9FA5DC', '#BDD8B4'],
+    ['sage', 'セージ', '#EEF4F1', '#F5F9F7', '#202925', '#7D9087', '#A6B8B0', '#DAE5E0', '#9FCCDC', '#B4D8BF']
+  ];
+  var VARS = ['--bg', '--surface', '--ink', '--muted', '--faint', '--track', '--r0', '--r1'];
+  var wall = document.getElementById('wall');
+  var themesEl = document.getElementById('themes');
+  var themeBtns = [], themeIdx = 0, touched = false;
+
+  function setVars(el, t) { VARS.forEach(function (v, i) { el.style.setProperty(v, t[i + 2]); }); }
+  function applyTheme(i) {
+    themeIdx = i;
+    setVars(wall, THEMES[i]);
+    themeBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  }
+  THEMES.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'th';
+    b.innerHTML = '<span class="sw" aria-hidden="true"></span><span></span>';
+    b.lastChild.textContent = t[1];
+    setVars(b.firstChild, t);
+    b.addEventListener('click', function () { touched = true; applyTheme(i); });
+    themesEl.appendChild(b);
+    themeBtns.push(b);
+  });
+  applyTheme(0);
+
+  // 見えているあいだだけ、ゆっくり色を巡らせる。一度でも押したら止める
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cycleTimer = null;
+  if (!calm && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        clearInterval(cycleTimer);
+        if (e.isIntersecting && !touched) {
+          cycleTimer = setInterval(function () {
+            if (touched) { clearInterval(cycleTimer); return; }
+            applyTheme((themeIdx + 1) % THEMES.length);
+          }, 2600);
+        }
+      });
+    }, { threshold: 0.5 }).observe(wall);
+  }
 
   // ---------- reveal on scroll ----------
   if ('IntersectionObserver' in window) {
